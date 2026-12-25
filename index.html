@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANSAI WARS | 日本關西冒險之旅</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Orbitron:wght@700;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: #ffe81f;
+    }
+
+    /* 星空背景 */
+    .stars, .stars2 {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .stars {
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 40px 70px, #ddd, transparent),
+        radial-gradient(1.5px 1.5px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 160px 120px, #eee, transparent),
+        radial-gradient(2px 2px at 210px 80px, #fff, transparent),
+        radial-gradient(1px 1px at 280px 150px, #ccc, transparent);
+      background-repeat: repeat;
+      background-size: 320px 220px;
+      animation: twinkle 4s infinite alternate ease-in-out;
+    }
+
+    .stars2 {
+      background-image:
+        radial-gradient(1px 1px at 50px 100px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 130px 20px, #ffd7a8, transparent),
+        radial-gradient(1px 1px at 240px 180px, #a8d8ff, transparent),
+        radial-gradient(1.5px 1.5px at 310px 60px, #fff, transparent);
+      background-repeat: repeat;
+      background-size: 380px 260px;
+      opacity: 0.7;
+      animation: twinkle 6s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    /* 舞台容器 */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* 開場藍字 */
+    .intro-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      color: #4bd5ee;
+      font-size: clamp(1.3rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      opacity: 0;
+      animation: introFade 5s ease-in-out 0.5s forwards;
+    }
+
+    @keyframes introFade {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 主標題 Logo */
+    .logo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      animation: logoZoom 7.5s ease-out 5.5s forwards;
+    }
+
+    .logo .en-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 11vw, 9rem);
+      font-weight: 900;
+      line-height: 0.92;
+      color: #000;
+      -webkit-text-stroke: 3px #ffe81f;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      filter: drop-shadow(0 0 18px rgba(255, 232, 31, 0.25));
+    }
+
+    .logo .zh-title {
+      margin-top: 12px;
+      font-size: clamp(1.2rem, 3.2vw, 2.6rem);
+      font-weight: 900;
+      color: #ffe81f;
+      letter-spacing: 0.35em;
+    }
+
+    @keyframes logoZoom {
+      0% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+      10% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.08);
+      }
+    }
+
+    /* 3D 捲動字幕區域 */
+    .crawl-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 420px;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+    }
+
+    .crawl {
+      position: relative;
+      top: 100%;
+      width: min(88vw, 760px);
+      font-size: clamp(1.25rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.75;
+      text-align: justify;
+      transform-origin: 50% 100%;
+      animation: crawlUp 42s linear 10.5s forwards;
+    }
+
+    .crawl .episode {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85em;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.4em;
+    }
+
+    .crawl h2 {
+      text-align: center;
+      font-size: 1.45em;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      margin-bottom: 1.2em;
+    }
+
+    .crawl p {
+      margin-bottom: 1.4em;
+    }
+
+    @keyframes crawlUp {
+      0% {
+        top: 105%;
+        transform: rotateX(24deg) translateZ(0);
+      }
+      100% {
+        top: -210%;
+        transform: rotateX(24deg) translateZ(-260px);
+      }
+    }
+
+    /* 動畫結束後出現的主選單 / 進入按鈕 */
+    .enter-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .enter-panel.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .enter-panel h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      letter-spacing: 0.2em;
+      color: #ffe81f;
+      text-shadow: 0 0 24px rgba(255, 232, 31, 0.45);
+    }
+
+    .enter-panel p {
+      max-width: 560px;
+      color: #dbeafe;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 36px;
+      border: 2px solid #ffe81f;
+      border-radius: 999px;
+      background: rgba(255, 232, 31, 0.12);
+      color: #ffe81f;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      background: #ffe81f;
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(255, 232, 31, 0.55);
+    }
+
+    /* 右上角控制列 */
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .ctrl-btn {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 232, 31, 0.45);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffe81f;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 232, 31, 0.2);
+      border-color: #ffe81f;
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 640px) {
+      .crawl {
+        text-align: left;
+        line-height: 1.65;
+      }
+      .logo .en-title {
+        -webkit-text-stroke: 2px #ffe81f;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="replayBtn">重播動畫</button>
+    <button class="ctrl-btn" id="skipBtn">略過動畫</button>
+  </div>
+
+  <main class="stage" id="stage">
+    <!-- 開場藍字 -->
+    <div class="intro-text" id="intro">
+      就在不久之後，於一個充滿章魚燒與千本鳥居的國度……
+    </div>
+
+    <!-- 主標題 -->
+    <div class="logo" id="logo">
+      <div class="en-title">KANSAI<br />WARS</div>
+      <div class="zh-title">日本關西冒險之旅</div>
+    </div>
+
+    <!-- 3D 捲動字幕 -->
+    <div class="crawl-container" id="crawlContainer">
+      <article class="crawl" id="crawl">
+        <div class="episode">EPISODE IX</div>
+        <h2>關西覺醒</h2>
+
+        <p>
+          旅行的騷動席捲了整個朋友圈。在經歷無數次機票比價與住宿討論後，一支勇敢的冒險小隊正式集結，準備降落於傳說中的關西國際機場。
+        </p>
+
+        <p>
+          在繁華的大阪，霓虹閃耀的道頓堀與固力果跑跑人正守護著美食的秘密；章魚燒、大阪燒與串炸的香氣，考驗著每位旅人胃袋的極限。
+        </p>
+
+        <p>
+          穿過古老的鳥居，千年古都京都悄然展開。從伏見稻荷大社的赤紅廊道，到清水寺的木造舞台，抹茶與和菓子的原力正在空氣中蠢蠢欲動。
+        </p>
+
+        <p>
+          與此同時，奈良公園的小鹿軍團已經整裝待發，靜靜等待著鹿仙貝的出現。神戶港的夜景與神戶牛的傳說，也正在西方海域發出神秘的召喚。
+        </p>
+
+        <p>
+          帶上你的護照、ICOCA 卡與最強健的雙腿吧——這場橫跨大阪、京都、奈良與神戶的史詩旅程，現在正式啟程……
+        </p>
+      </article>
+    </div>
+
+    <!-- 結束後顯示的首頁按鈕面板 -->
+    <section class="enter-panel" id="enterPanel" aria-label="進入旅程">
+      <h1>關西冒險之旅</h1>
+      <p>大阪美食・京都古寺・奈良小鹿・神戶夜景<br />準備好展開你的專屬關西行程了嗎？</p>
+      <!-- 可將 href 改成你的行程主頁連結，例如 #itinerary 或 itinerary.html -->
+      <a href="#itinerary" class="cta-btn">開始冒險 →</a>
+    </section>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const logo = document.getElementById('logo');
+    const crawlContainer = document.getElementById('crawlContainer');
+    const crawl = document.getElementById('crawl');
+    const enterPanel = document.getElementById('enterPanel');
+    const replayBtn = document.getElementById('replayBtn');
+    const skipBtn = document.getElementById('skipBtn');
+
+    let finishTimer = null;
+
+    function showEnterPanel() {
+      clearTimeout(finishTimer);
+      intro.style.display = 'none';
+      logo.style.display = 'none';
+      crawlContainer.style.display = 'none';
+      enterPanel.classList.add('visible');
+    }
+
+    function startSequence() {
+      clearTimeout(finishTimer);
+      enterPanel.classList.remove('visible');
+
+      intro.style.display = 'flex';
+      logo.style.display = 'flex';
+      crawlContainer.style.display = 'flex';
+
+      // 重新觸發 CSS 動畫
+      [intro, logo, crawl].forEach((el) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+
+      // 字幕大約 48 秒後淡入「開始冒險」畫面
+      finishTimer = setTimeout(showEnterPanel, 48000);
+    }
+
+    skipBtn.addEventListener('click', showEnterPanel);
+    replayBtn.addEventListener('click', startSequence);
+
+    // 首次載入啟動計時器
+    finishTimer = setTimeout(showEnterPanel, 48000);
+  </script>
+</body>
+</html>

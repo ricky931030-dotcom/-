@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關西 5 天 4 夜旅遊手冊｜1/1–1/5</title>
+  <style>
+    :root {
+      --bg: #fdf7f0;
+      --card: #fffdf9;
+      --ink: #2f2a28;
+      --muted: #766c66;
+      --primary: #c85a53;     /* 鳥居朱紅 */
+      --secondary: #3b6e8c;   /* 嵐山靛青 */
+      --accent: #6b8e6e;      /* 宇治抹茶 */
+      --gold: #d9a441;        /* 金閣暖金 */
+      --border: #e5d8c8;
+      --shadow: 0 6px 0 #eadcc9;
+      --radius: 22px;
+    }
+    [data-theme="matcha"] {
+      --bg: #f4f7f2; --card: #fcfffb; --primary: #4f775d; --secondary: #2f5241; --accent: #9ab88a; --border: #d3dfd0; --shadow: 0 6px 0 #c7d6c3;
+    }
+    [data-theme="indigo"] {
+      --bg: #f2f5f9; --card: #fcfdff; --primary: #3b6e8c; --secondary: #243b53; --accent: #c85a53; --border: #d0dce8; --shadow: 0 6px 0 #c1d0df;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(253, 247, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.5px; }
+    .badge {
+      font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+      background: var(--primary); color: #fff; font-weight: 600;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button, input, textarea {
+      font-family: inherit; font-size: 0.9rem;
+      border: 2px solid var(--ink); border-radius: 14px;
+      padding: 7px 12px; background: #fff; color: var(--ink);
+    }
+    button {
+      cursor: pointer; font-weight: 600;
+      box-shadow: 0 3px 0 var(--ink); transition: transform 0.08s ease;
+    }
+    button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    button.primary { background: var(--primary); color: #fff; }
+    button.secondary { background: var(--secondary); color: #fff; }
+    button.ghost { background: var(--card); }
+
+    .tabs {
+      max-width: 980px; margin: 14px auto 0; padding: 0 14px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab {
+      flex: 0 0 auto;
+      padding: 9px 14px; border-radius: 16px 16px 6px 6px;
+      border: 2px solid var(--ink); background: var(--card);
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .tab.active { background: var(--secondary); color: #fff; }
+
+    main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      border: 1.5px solid var(--ink); background: #fff; font-size: 0.8rem; margin: 2px 4px 2px 0;
+    }
+    .warn {
+      background: #fff4e0; border: 2px dashed var(--gold);
+      border-radius: 16px; padding: 12px 14px; font-size: 0.9rem; margin-top: 10px;
+    }
+
+    .timeline-days { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
+    .day-btn { flex: 0 0 auto; }
+    .day-btn.active { background: var(--primary); color: #fff; }
+    .stop {
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px; margin: 10px 0;
+      background: #fff; border-radius: 0 16px 16px 0;
+      border-top: 1.5px solid var(--border); border-right: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border);
+    }
+    .stop-meta { font-size: 0.85rem; color: var(--secondary); font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1.5px dashed var(--border); padding: 9px 6px; text-align: left; }
+    .check-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    .photo-card { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; }
+    .photo-card img { width: 100%; height: 170px; object-fit: cover; display: block; background: #efe6da; }
+    .photo-body { padding: 10px 12px; }
+
+    .collab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card); border-top: 2.5px solid var(--ink);
+      padding: 8px 14px;
+    }
+    .collab-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span style="font-size:1.5rem">⛩️</span>
+        <div>
+          <h1>關西 5 天 4 夜旅遊手冊</h1>
+          <div class="muted" id="tripMetaText">2027/01/01–01/05 ・ 4人 ・ 大阪／京都</div>
+        </div>
+        <span class="badge">手繪風</span>
+      </div>
+      <div class="controls">
+        <select id="themeSelect" aria-label="切換色系">
+          <option value="kansai">關西朱紅（預設）</option>
+          <option value="matcha">宇治抹茶</option>
+          <option value="indigo">嵐山靛青</option>
+        </select>
+        <button class="ghost" onclick="openAiDrawer()">✨ AI 工具</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabNav">
+      <button class="tab active" data-page="flight">1. 航班住宿</button>
+      <button class="tab" data-page="summary">2. 總支出/個人</button>
+      <button class="tab" data-page="itinerary">3. 每日行程</button>
+      <button class="tab" data-page="ledger">4. 記帳</button>
+      <button class="tab" data-page="packing">5. 行李準備</button>
+      <button class="tab" data-page="spots">6. 必拍打卡</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 第一頁：航班住宿 -->
+    <section class="page active" id="page-flight">
+      <div class="grid-2">
+        <div class="card">
+          <h3>✈️ 去程航班</h3>
+          <p><strong>長榮航空 BR132</strong></p>
+          <p>08:20 起飛 → 11:55 抵達大阪（KIX）</p>
+          <div class="warn">
+            <strong>關西機場 → 住宿路線：</strong>搭乘南海電鐵特急 Rapi:t 至「南海難波站」（約 34–40 分鐘），出站步行約 9 分鐘（約 600m）可達。
+          </div>
+        </div>
+        <div class="card">
+          <h3>🛫 回程航班</h3>
+          <p><strong>長榮航空 BR129</strong></p>
+          <p>18:10 起飛 → 20:25 抵達台北</p>
+          <p class="muted">1/5 建議 14:00 自難波出發；14:50–15:10 先辦退稅查驗再託運。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🏨 住宿資訊（全程 1 間）</h3>
+        <p><strong>Dc桜の苑 - Namba Yasaka Luxury Suite</strong></p>
+        <p class="muted">大阪市浪速區元町 2-8-5 元町クロスビル 801</p>
+        <div class="form-row">
+          <input id="h1Checkin" placeholder="入住時間" />
+          <input id="h1Checkout" placeholder="退房時間" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>👥 基本資訊與共編設定</h3>
+        <div class="grid-3">
+          <input id="travelersInput" placeholder="旅遊人數與成員（例：4人）" />
+          <input id="syncUrlInput" placeholder="雲端共編 Webhook/API（選填）" />
+          <button class="secondary" onclick="saveMeta()">儲存基本資訊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二頁：旅遊總支出及個人花費 -->
+    <section class="page" id="page-summary">
+      <div class="grid-3">
+        <div class="card"><h3>💰 總支出（JPY 換算/彙整）</h3><div id="sumTotal" style="font-size:1.6rem;font-weight:800">0</div></div>
+        <div class="card"><h3>✅ 已支付</h3><div id="sumPaid" style="font-size:1.6rem;font-weight:800;color:var(--accent)">0</div></div>
+        <div class="card"><h3>⏳ 未支付／待結算</h3><div id="sumUnpaid" style="font-size:1.6rem;font-weight:800;color:var(--primary)">0</div></div>
+      </div>
+      <div class="card">
+        <h3>👤 個人花費統計</h3>
+        <div id="perPersonSummary" class="muted">新增記帳後將自動依「誰付款」彙整。</div>
+        <div class="warn">
+          <strong>免稅提醒：</strong>日本免稅制自 2026 年 11 月 1 日起改採「先付後退」，同日同店未稅滿 5,000 日圓請先付含稅價，出境查驗後退稅；境內勿拆封。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三頁：每日行程 -->
+    <section class="page" id="page-itinerary">
+      <div class="card">
+        <div class="timeline-days" id="dayButtons"></div>
+        <div id="dayContent"></div>
+      </div>
+    </section>
+
+    <!-- 第四頁：記帳 -->
+    <section class="page" id="page-ledger">
+      <div class="card">
+        <h3>🧾 新增記帳</h3>
+        <div class="form-row">
+          <input type="date" id="expDate" value="2027-01-01" />
+          <input id="expItem" placeholder="項目（例：京都勝牛）" />
+          <input id="expCat" list="catList" placeholder="分類" />
+          <datalist id="catList">
+            <option value="餐飲"><option value="住宿"><option value="門票"><option value="伴手禮"><option value="交通">
+          </datalist>
+          <input type="number" id="expAmount" placeholder="金額" />
+          <select id="expCurrency">
+            <option value="JPY">JPY</option>
+            <option value="TWD">TWD</option>
+          </select>
+          <input id="expPayer" placeholder="誰付款" />
+          <select id="expStatus">
+            <option value="paid">已支付</option>
+            <option value="unpaid">未支付</option>
+          </select>
+          <button class="primary" onclick="addExpense()">新增</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 消費明細</h3>
+        <table>
+          <thead><tr><th>日期</th><th>項目</th><th>分類</th><th>金額</th><th>付款人</th><th>狀態</th><th></th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第五頁：行李準備 -->
+    <section class="page" id="page-packing">
+      <div class="card">
+        <h3>🧳 行李準備清單</h3>
+        <div class="form-row">
+          <input id="packInput" placeholder="新增行李項目（例：暖暖包）" style="flex:1" />
+          <button class="primary" onclick="addPack()">新增</button>
+        </div>
+        <div id="packList" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- 第六頁：必拍去景點＆美食打卡 -->
+    <section class="page" id="page-spots">
+      <div class="card">
+        <h3>📸 必拍去景點＆美食打卡</h3>
+        <div class="form-row">
+          <input id="spotTitle" placeholder="景點／美食名稱" />
+          <input type="file" id="spotPhoto" accept="image/*" />
+          <button class="primary" onclick="addSpot()">新增打卡</button>
+        </div>
+        <div class="grid-3" id="spotGrid" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- AI 工具區塊 -->
+    <section class="card" id="aiDrawer" style="display:none">
+      <h3>✨ AI 助理工具（需接上您的 API 端點）</h3>
+      <p class="muted">支援：① AI 一鍵生成行程 ② 讀取機票/酒店憑證修改行程 ③ 讀取收據記帳。</p>
+      <div class="form-row">
+        <input id="aiEndpoint" placeholder="API Endpoint（選填）" style="flex:1" />
+        <input type="file" id="aiFile" accept="image/*,.pdf" />
+      </div>
+      <textarea id="aiPrompt" rows="3" style="width:100%;margin-top:8px" placeholder="輸入需求或貼上憑證文字..."></textarea>
+      <div class="form-row">
+        <button class="secondary" onclick="aiAction('plan')">AI 一鍵生成行程</button>
+        <button class="ghost" onclick="aiAction('voucher')">讀取憑證改行程</button>
+        <button class="ghost" onclick="aiAction('receipt')">讀取收據記帳</button>
+      </div>
+      <div id="aiResult" class="warn" style="display:none"></div>
+    </section>
+  </main>
+
+  <div class="collab-bar">
+    <div class="collab-inner">
+      <span class="muted">🤝 同行共編：可匯出 JSON 傳給旅伴匯入，或貼上雲端同步網址</span>
+      <div class="form-row" style="margin:0">
+        <button class="ghost" onclick="exportData()">匯出備份</button>
+        <label class="pill" style="cursor:pointer;margin:0">
+          匯入備份 <input type="file" accept=".json" onchange="importData(event)" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kansai_handbook_v2';
+    const defaultData = {
+      theme: 'kansai',
+      meta: {
+        travelers: '4人',
+        syncUrl: '',
+        h1Checkin: '1/1 15:00（下午3點）',
+        h1Checkout: '1/5 10:00（早上10點）'
+      },
+      days: [
+        {
+          date: '1/1 (Day 1)', stay: 'Dc桜の苑 - Namba Yasaka Luxury Suite（15:00 入住）',
+          stops: [
+            { time: '11:55–14:00', transport: '南海特急 Rapi:t＋步行', place: '關西機場 → 難波放行李', stayTime: '2h', note: 'BR132 抵達' },
+            { time: '15:00 起', transport: '步行', place: '入住 Dc桜の苑 → 難波八阪神社、心齋橋、道頓堀', stayTime: '3–4h', note: 'Melt Chocolate / Dekasan（1/1 元旦留意公休備案）' },
+            { time: '晚餐', transport: '步行', place: '京都勝牛（難波周邊）', stayTime: '1.5h', note: '建議 18:00 前提早入場' }
+          ]
+        },
+        {
+          date: '1/2 (Day 2)', stay: 'Dc桜の苑 - Namba Yasaka Luxury Suite',
+          stops: [
+            { time: '上午', transport: '電車／步行', place: '大鳥大社 → 住吉大社', stayTime: '3h', note: '' },
+            { time: '中午', transport: '步行約 8 分鐘（550m，途經舊熊野街道）', place: '鶏そば Roots（備案：難波/日本橋）', stayTime: '1h', note: '12/31–1/3 獨立店常公休；公車堺市立総合医療センター線約 10–11 分鐘' },
+            { time: '下午', transport: '電車／步行', place: '黑門市場', stayTime: '2h', note: '1/2 生鮮批發多年休，先吃飽再逛' }
+          ]
+        },
+        {
+          date: '1/3 (Day 3)', stay: 'Dc桜の苑 - Namba Yasaka Luxury Suite',
+          stops: [
+            { time: '午間', transport: '地鐵御堂筋線', place: '炭焼 うな富士 大阪梅田店 → LUCUA Osaka', stayTime: '4h', note: '建議提前線上預約' },
+            { time: '晚間', transport: '地鐵／步行', place: '心齋橋、道頓堀 → 迴轉壽司長次郎 法善寺店', stayTime: '3h', note: '' }
+          ]
+        },
+        {
+          date: '1/4 (Day 4)', stay: 'Dc桜の苑 - Namba Yasaka Luxury Suite',
+          stops: [
+            { time: '上午', transport: '京阪／地鐵', place: '三條通 Nanaya Kyoto Sanjo Shop → 錦市場', stayTime: '3h', note: '' },
+            { time: '下午', transport: '步行', place: '祇園花見小路 → 石塀小路 → 高台寺 → 寧寧之道 → 一/二/三年坂 → 清水寺', stayTime: '4–5h', note: 'GOKAGO 抹茶飲' },
+            { time: '傍晚', transport: '步行', place: '八坂通 → 八坂神社 → 新京極商店街 → 四条河原町', stayTime: '2–3h', note: '' }
+          ]
+        },
+        {
+          date: '1/5 (Day 5)', stay: '10:00 前退房 → 返台（BR129 18:10）',
+          stops: [
+            { time: '上午', transport: '步行', place: '10:00 退房 → 早午餐＋周邊採買', stayTime: '3h', note: '' },
+            { time: '14:00', transport: '南海電鐵', place: '難波 → 關西機場第一航廈', stayTime: '50m', note: '14:50 退稅查驗 → 15:10 報到' }
+          ]
+        }
+      ],
+      expenses: [],
+      packing: [
+        '護照正本、機票與飯店憑證、Visit Japan Web QR Code',
+        '實體信用卡（至少 2 張）、日圓現金、ICOCA/Suica',
+        '防風外套/羽絨衣、發熱衣 3–4 件、防滑步鞋、暖暖包',
+        '網卡/eSIM、行動電源（隨身勿託運）、雙孔插頭、摺疊傘',
+        '常備藥、護唇膏、護手霜、保濕乳液'
+      ].map(t => ({ text: t, done: false })),
+      spots: [
+        { title: '難波八阪神社', photo: '' },
+        { title: '炭焼 うな富士 大阪梅田店', photo: '' },
+        { title: '清水寺＆三年坂', photo: '' },
+        { title: 'Nanaya Kyoto Sanjo Shop', photo: '' }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultData;
+    let activeDay = 0;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('page-' + btn.dataset.page).classList.add('active');
+      });
+    });
+
+    const themeSelect = document.getElementById('themeSelect');
+    themeSelect.addEventListener('change', () => {
+      state.theme = themeSelect.value;
+      document.documentElement.dataset.theme = state.theme === 'kansai' ? '' : state.theme;
+      saveState();
+    });
+
+    function saveMeta() {
+      state.meta = {
+        travelers: travelersInput.value,
+        syncUrl: syncUrlInput.value,
+        h1Checkin: h1Checkin.value,
+        h1Checkout: h1Checkout.value
+      };
+      saveState();
+      alert('已儲存基本資訊與住宿設定');
+    }
+
+    function addExpense() {
+      const amt = Number(expAmount.value);
+      if (!expItem.value || !amt) return alert('請填寫項目與金額');
+      state.expenses.push({
+        id: Date.now(),
+        date: expDate.value,
+        item: expItem.value,
+        cat: expCat.value || '其他',
+        amount: amt,
+        currency: expCurrency.value,
+        payer: expPayer.value || '未填',
+        status: expStatus.value
+      });
+      expItem.value = ''; expAmount.value = '';
+      saveState();
+    }
+
+    function delExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveState();
+    }
+
+    function addPack() {
+      if (!packInput.value.trim()) return;
+      state.packing.push({ text: packInput.value.trim(), done: false });
+      packInput.value = '';
+      saveState();
+    }
+
+    function togglePack(i) {
+      state.packing[i].done = !state.packing[i].done;
+      saveState();
+    }
+
+    function delPack(i) {
+      state.packing.splice(i, 1);
+      saveState();
+    }
+
+    function addSpot() {
+      const title = spotTitle.value.trim();
+      if (!title) return alert('請輸入景點或美食名稱');
+      const file = spotPhoto.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.spots.unshift({ title, photo: reader.result });
+          spotTitle.value = ''; spotPhoto.value = '';
+          saveState();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        state.spots.unshift({ title, photo: '' });
+        spotTitle.value = '';
+        saveState();
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kansai-handbook-backup.json';
+      a.click();
+    }
+
+    function importData(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveState();
+          alert('已匯入旅伴資料');
+        } catch { alert('JSON 格式不正確'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function openAiDrawer() {
+      const el = document.getElementById('aiDrawer');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function aiAction(mode) {
+      const resBox = document.getElementById('aiResult');
+      resBox.style.display = 'block';
+      const endpoint = document.getElementById('aiEndpoint').value.trim();
+      if (!endpoint) {
+        resBox.innerHTML = `<strong>尚未設定 API 端點（模式：${mode}）</strong><br>已保留您的輸入內容；若要自動解析機票/酒店憑證或收據，請填入後端 AI/OCR API URL。`;
+        return;
+      }
+      resBox.textContent = '處理中...';
+      try {
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, prompt: document.getElementById('aiPrompt').value })
+        });
+        resBox.textContent = await r.text();
+      } catch (e) {
+        resBox.textContent = '呼叫失敗：' + e.message;
+      }
+    }
+
+    function renderAll() {
+      document.documentElement.dataset.theme = state.theme === 'kansai' ? '' : state.theme;
+      themeSelect.value = state.theme || 'kansai';
+      const m = state.meta || {};
+      tripMetaText.textContent = `2027/01/01–01/05 ・ ${m.travelers || '4人'} ・ 大阪／京都`;
+      travelersInput.value = m.travelers || '';
+      syncUrlInput.value = m.syncUrl || '';
+      h1Checkin.value = m.h1Checkin || '';
+      h1Checkout.value = m.h1Checkout || '';
+
+      dayButtons.innerHTML = state.days.map((d, i) =>
+        `<button class="ghost day-btn ${i===activeDay?'active':''}" onclick="activeDay=${i};renderAll()">${d.date}</button>`
+      ).join('');
+      const d = state.days[activeDay];
+      dayContent.innerHTML = `
+        <div class="pill">🏠 住宿：${d.stay}</div>
+        ${d.stops.map(s => `
+          <div class="stop">
+            <div class="stop-meta">${s.time} ・ ${s.transport} ・ 停留 ${s.stayTime}</div>
+            <div><strong>${s.place}</strong></div>
+            ${s.note ? `<div class="muted">${s.note}</div>` : ''}
+          </div>
+        `).join('')}
+      `;
+
+      let paid = 0, unpaid = 0;
+      const byPerson = {};
+      ledgerBody.innerHTML = state.expenses.map(e => {
+        if (e.status === 'paid') paid += e.amount; else unpaid += e.amount;
+        byPerson[e.payer] = (byPerson[e.payer] || 0) + e.amount;
+        return `<tr>
+          <td>${e.date}</td><td>${e.item}</td><td>${e.cat}</td>
+          <td>${e.amount.toLocaleString()} ${e.currency}</td><td>${e.payer}</td>
+          <td>${e.status === 'paid' ? '已支付' : '未支付'}</td>
+          <td><button class="ghost" onclick="delExpense(${e.id})">刪</button></td>
+        </tr>`;
+      }).join('');
+      sumTotal.textContent = (paid + unpaid).toLocaleString();
+      sumPaid.textContent = paid.toLocaleString();
+      sumUnpaid.textContent = unpaid.toLocaleString();
+      perPersonSummary.innerHTML = Object.keys(byPerson).length
+        ? Object.entries(byPerson).map(([k,v]) => `<span class="pill">${k}：${v.toLocaleString()}</span>`).join('')
+        : '尚無記帳資料';
+
+      packList.innerHTML = state.packing.map((p, i) => `
+        <div class="check-item ${p.done ? 'done' : ''}">
+          <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePack(${i})" />
+          <span style="flex:1">${p.text}</span>
+          <button class="ghost" onclick="delPack(${i})">刪</button>
+        </div>
+      `).join('');
+
+      spotGrid.innerHTML = state.spots.map(s => `
+        <div class="photo-card">
+          ${s.photo ? `<img src="${s.photo}" alt="${s.title}" />` : `<div style="height:170px;display:flex;align-items:center;justify-content:center;background:#efe6da;color:#766c66">尚未上傳照片</div>`}
+          <div class="photo-body"><strong>${s.title}</strong></div>
+        </div>
+      `).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
